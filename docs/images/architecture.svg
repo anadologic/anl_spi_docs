@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="348" viewBox="0 0 515 174" role="img"><title>A processor drives a FIFO pair through AXI4-Lite. Direct logic can use the native TX and RX ports. Choose a master or a slave per instance.</title>
+<rect x="0" y="0" width="515" height="174" rx="0" fill="#F1F6F7" stroke="none" stroke-width=".65"/>
+<text x="12" y="18" font-size="8.1" fill="#076E73" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">HOST</text>
+<text x="143" y="18" font-size="8.1" fill="#076E73" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">WORD INTERFACE</text>
+<text x="302" y="18" font-size="8.1" fill="#076E73" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">SPI ENGINE</text>
+<text x="417" y="18" font-size="8.1" fill="#076E73" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">CONNECTION</text>
+<rect x="12" y="30" width="105" height="44" rx="3" fill="#123641" stroke="none" stroke-width=".65"/>
+<text x="64.5" y="47" font-size="10" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Processor</text>
+<text x="64.5" y="62" font-size="8.7" fill="#DDF4F2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400">AXI4-Lite</text>
+<rect x="12" y="93" width="105" height="44" rx="3" fill="#123641" stroke="none" stroke-width=".65"/>
+<text x="64.5" y="110" font-size="10" fill="#FFFFFF" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">FPGA logic</text>
+<text x="64.5" y="125" font-size="8.7" fill="#DDF4F2" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400">Native ports</text>
+<rect x="143" y="30" width="120" height="44" rx="3" fill="#FFFFFF" stroke="#CDDDE0" stroke-width=".65"/>
+<text x="203.0" y="47" font-size="10" fill="#162E3B" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Registers + IRQ</text>
+<text x="203.0" y="62" font-size="8.7" fill="#455C69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400">TX FIFO  /  RX FIFO</text>
+<rect x="143" y="93" width="120" height="44" rx="3" fill="#FFFFFF" stroke="#CDDDE0" stroke-width=".65"/>
+<text x="203.0" y="110" font-size="10" fill="#162E3B" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">TX / RX data</text>
+<text x="203.0" y="125" font-size="8.7" fill="#455C69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400">Ready, valid, done</text>
+<path d="M120,52 L140,52" stroke="#076E73" stroke-width="1.25"/>
+<path d="M120,52 L124.0,49.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M120,52 L124.0,54.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M140,52 L136.0,54.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M140,52 L136.0,49.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M263,52 L280,52" stroke="#076E73" stroke-width="1"/>
+<path d="M120,115 L140,115" stroke="#076E73" stroke-width="1.25"/>
+<path d="M120,115 L124.0,112.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M120,115 L124.0,117.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M140,115 L136.0,117.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M140,115 L136.0,112.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M263,115 L280,115" stroke="#076E73" stroke-width="1"/>
+<path d="M280,52 L280,115" stroke="#076E73" stroke-width="1"/>
+<path d="M280,83 L299,83" stroke="#076E73" stroke-width="1.25"/>
+<path d="M280,83 L284.0,80.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M280,83 L284.0,85.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M299,83 L295.0,85.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M299,83 L295.0,80.5" stroke="#076E73" stroke-width="1.35"/>
+<rect x="302" y="30" width="91" height="107" rx="3" fill="#DDF4F2" stroke="none" stroke-width=".65"/>
+<text x="347.5" y="55" font-size="11" fill="#076E73" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Master</text>
+<text x="347.5" y="69" font-size="8.7" fill="#162E3B" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400">Drives SCLK</text>
+<path d="M314,83 L332,83" stroke="#30AFB8" stroke-width="0.65"/>
+<text x="347.5" y="86" font-size="8.7" fill="#076E73" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">or</text>
+<path d="M363,83 L381,83" stroke="#30AFB8" stroke-width="0.65"/>
+<text x="347.5" y="109" font-size="11" fill="#076E73" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Slave</text>
+<text x="347.5" y="123" font-size="8.7" fill="#162E3B" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400">Samples SCLK</text>
+<path d="M395,52 L414,52" stroke="#076E73" stroke-width="1.25"/>
+<path d="M395,52 L399.0,49.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M395,52 L399.0,54.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M414,52 L410.0,54.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M414,52 L410.0,49.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M395,115 L414,115" stroke="#076E73" stroke-width="1.25"/>
+<path d="M395,115 L399.0,112.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M395,115 L399.0,117.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M414,115 L410.0,117.5" stroke="#076E73" stroke-width="1.35"/>
+<path d="M414,115 L410.0,112.5" stroke="#076E73" stroke-width="1.35"/>
+<rect x="417" y="30" width="86" height="44" rx="3" fill="#FFFFFF" stroke="#CDDDE0" stroke-width=".65"/>
+<text x="460.0" y="47" font-size="10" fill="#162E3B" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Devices</text>
+<text x="460.0" y="62" font-size="8.7" fill="#455C69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400">One CS per peer</text>
+<rect x="417" y="93" width="86" height="44" rx="3" fill="#FFFFFF" stroke="#CDDDE0" stroke-width=".65"/>
+<text x="460.0" y="110" font-size="10" fill="#162E3B" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">Controller</text>
+<text x="460.0" y="125" font-size="8.7" fill="#455C69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="400">MISO enable</text>
+<text x="257.5" y="159" font-size="9" fill="#455C69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Choose one host interface and one SPI role per instance. Both roles exchange data on MOSI and MISO.</text>
+</svg>

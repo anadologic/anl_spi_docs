@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="442" viewBox="0 0 515 221" role="img"><title>Measured X-axis data from the 5 MHz motion runs. Each line joins 50 snapshots at the elapsed host times. The axes give raw counts.</title>
+<rect x="0" y="0" width="515" height="221" rx="0" fill="#F1F6F7" stroke="none" stroke-width=".65"/>
+<text x="11" y="17" font-size="8.8" fill="#162E3B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">NATIVE</text>
+<text x="246" y="17" font-size="8.8" fill="#076E73" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="700">5 MHz</text>
+<text x="50" y="39" font-size="8.3" fill="#076E73" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Acceleration X   /   raw counts</text>
+<rect x="50" y="46" width="196" height="54" rx="0" fill="#FFFFFF" stroke="#CDDDE0" stroke-width=".65"/>
+<text x="45" y="103" font-size="7.7" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400">-600</text>
+<text x="45" y="76" font-size="7.7" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400">0</text>
+<path d="M50,73 L246,73" stroke="#A6BFC2" stroke-width="0.7"/>
+<text x="45" y="49" font-size="7.7" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400">600</text>
+<path d="M50.0,52.52 L54.13,54.14" stroke="#076E73" stroke-width="1.15"/>
+<path d="M54.13,54.14 L58.0,53.25" stroke="#076E73" stroke-width="1.15"/>
+<path d="M58.0,53.25 L61.8,52.3" stroke="#076E73" stroke-width="1.15"/>
+<path d="M61.8,52.3 L65.67,50.32" stroke="#076E73" stroke-width="1.15"/>
+<path d="M65.67,50.32 L69.47,51.27" stroke="#076E73" stroke-width="1.15"/>
+<path d="M69.47,51.27 L73.34,58.28" stroke="#076E73" stroke-width="1.15"/>
+<path d="M73.34,58.28 L77.14,65.31" stroke="#076E73" stroke-width="1.15"/>
+<path d="M77.14,65.31 L81.16,71.92" stroke="#076E73" stroke-width="1.15"/>
+<path d="M81.16,71.92 L85.07,74.17" stroke="#076E73" stroke-width="1.15"/>
+<path d="M85.07,74.17 L89.02,74.12" stroke="#076E73" stroke-width="1.15"/>
+<path d="M89.02,74.12 L92.89,77.86" stroke="#076E73" stroke-width="1.15"/>
+<path d="M92.89,77.86 L96.83,80.29" stroke="#076E73" stroke-width="1.15"/>
+<path d="M96.83,80.29 L100.71,79.48" stroke="#076E73" stroke-width="1.15"/>
+<path d="M100.71,79.48 L104.61,78.22" stroke="#076E73" stroke-width="1.15"/>
+<path d="M104.61,78.22 L108.82,78.44" stroke="#076E73" stroke-width="1.15"/>
+<path d="M108.82,78.44 L112.8,78.08" stroke="#076E73" stroke-width="1.15"/>
+<path d="M112.8,78.08 L116.97,76.56" stroke="#076E73" stroke-width="1.15"/>
+<path d="M116.97,76.56 L121.06,75.03" stroke="#076E73" stroke-width="1.15"/>
+<path d="M121.06,75.03 L125.12,76.6" stroke="#076E73" stroke-width="1.15"/>
+<path d="M125.12,76.6 L129.21,76.6" stroke="#076E73" stroke-width="1.15"/>
+<path d="M129.21,76.6 L133.38,74.8" stroke="#076E73" stroke-width="1.15"/>
+<path d="M133.38,74.8 L137.51,72.5" stroke="#076E73" stroke-width="1.15"/>
+<path d="M137.51,72.5 L141.57,68.68" stroke="#076E73" stroke-width="1.15"/>
+<path d="M141.57,68.68 L145.77,63.28" stroke="#076E73" stroke-width="1.15"/>
+<path d="M145.77,63.28 L149.6,62.92" stroke="#076E73" stroke-width="1.15"/>
+<path d="M149.6,62.92 L153.44,60.49" stroke="#076E73" stroke-width="1.15"/>
+<path d="M153.44,60.49 L157.31,58.33" stroke="#076E73" stroke-width="1.15"/>
+<path d="M157.31,58.33 L161.4,60.22" stroke="#076E73" stroke-width="1.15"/>
+<path d="M161.4,60.22 L165.61,58.28" stroke="#076E73" stroke-width="1.15"/>
+<path d="M165.61,58.28 L169.63,58.24" stroke="#076E73" stroke-width="1.15"/>
+<path d="M169.63,58.24 L173.46,57.02" stroke="#076E73" stroke-width="1.15"/>
+<path d="M173.46,57.02 L177.34,62.88" stroke="#076E73" stroke-width="1.15"/>
+<path d="M177.34,62.88 L181.13,63.28" stroke="#076E73" stroke-width="1.15"/>
+<path d="M181.13,63.28 L185.01,66.52" stroke="#076E73" stroke-width="1.15"/>
+<path d="M185.01,66.52 L188.88,73.94" stroke="#076E73" stroke-width="1.15"/>
+<path d="M188.88,73.94 L193.19,80.65" stroke="#076E73" stroke-width="1.15"/>
+<path d="M193.19,80.65 L197.03,80.61" stroke="#076E73" stroke-width="1.15"/>
+<path d="M197.03,80.61 L200.94,83.03" stroke="#076E73" stroke-width="1.15"/>
+<path d="M200.94,83.03 L204.92,82.14" stroke="#076E73" stroke-width="1.15"/>
+<path d="M204.92,82.14 L208.75,79.8" stroke="#076E73" stroke-width="1.15"/>
+<path d="M208.75,79.8 L213.29,78.22" stroke="#076E73" stroke-width="1.15"/>
+<path d="M213.29,78.22 L217.57,81.37" stroke="#076E73" stroke-width="1.15"/>
+<path d="M217.57,81.37 L221.33,75.56" stroke="#076E73" stroke-width="1.15"/>
+<path d="M221.33,75.56 L225.2,77.72" stroke="#076E73" stroke-width="1.15"/>
+<path d="M225.2,77.72 L229.11,76.64" stroke="#076E73" stroke-width="1.15"/>
+<path d="M229.11,76.64 L233.2,76.06" stroke="#076E73" stroke-width="1.15"/>
+<path d="M233.2,76.06 L237.3,76.33" stroke="#076E73" stroke-width="1.15"/>
+<path d="M237.3,76.33 L241.94,71.97" stroke="#076E73" stroke-width="1.15"/>
+<path d="M241.94,71.97 L246.0,79.66" stroke="#076E73" stroke-width="1.15"/>
+<text x="50" y="124" font-size="8.3" fill="#A35414" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Angular rate X   /   raw counts</text>
+<rect x="50" y="131" width="196" height="54" rx="0" fill="#FFFFFF" stroke="#CDDDE0" stroke-width=".65"/>
+<text x="45" y="188" font-size="7.7" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400">-20,000</text>
+<text x="45" y="161" font-size="7.7" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400">0</text>
+<path d="M50,158 L246,158" stroke="#A6BFC2" stroke-width="0.7"/>
+<text x="45" y="134" font-size="7.7" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400">20,000</text>
+<path d="M50.0,161.52 L54.13,163.52" stroke="#A35414" stroke-width="1.15"/>
+<path d="M54.13,163.52 L58.0,167.33" stroke="#A35414" stroke-width="1.15"/>
+<path d="M58.0,167.33 L61.8,162.71" stroke="#A35414" stroke-width="1.15"/>
+<path d="M61.8,162.71 L65.67,148.77" stroke="#A35414" stroke-width="1.15"/>
+<path d="M65.67,148.77 L69.47,147.93" stroke="#A35414" stroke-width="1.15"/>
+<path d="M69.47,147.93 L73.34,143.71" stroke="#A35414" stroke-width="1.15"/>
+<path d="M73.34,143.71 L77.14,147.31" stroke="#A35414" stroke-width="1.15"/>
+<path d="M77.14,147.31 L81.16,148.13" stroke="#A35414" stroke-width="1.15"/>
+<path d="M81.16,148.13 L85.07,149.36" stroke="#A35414" stroke-width="1.15"/>
+<path d="M85.07,149.36 L89.02,157.18" stroke="#A35414" stroke-width="1.15"/>
+<path d="M89.02,157.18 L92.89,158.65" stroke="#A35414" stroke-width="1.15"/>
+<path d="M92.89,158.65 L96.83,157.96" stroke="#A35414" stroke-width="1.15"/>
+<path d="M96.83,157.96 L100.71,158.46" stroke="#A35414" stroke-width="1.15"/>
+<path d="M100.71,158.46 L104.61,158.01" stroke="#A35414" stroke-width="1.15"/>
+<path d="M104.61,158.01 L108.82,156.48" stroke="#A35414" stroke-width="1.15"/>
+<path d="M108.82,156.48 L112.8,158.59" stroke="#A35414" stroke-width="1.15"/>
+<path d="M112.8,158.59 L116.97,161.12" stroke="#A35414" stroke-width="1.15"/>
+<path d="M116.97,161.12 L121.06,158.87" stroke="#A35414" stroke-width="1.15"/>
+<path d="M121.06,158.87 L125.12,160.42" stroke="#A35414" stroke-width="1.15"/>
+<path d="M125.12,160.42 L129.21,160.94" stroke="#A35414" stroke-width="1.15"/>
+<path d="M129.21,160.94 L133.38,160.99" stroke="#A35414" stroke-width="1.15"/>
+<path d="M133.38,160.99 L137.51,164.86" stroke="#A35414" stroke-width="1.15"/>
+<path d="M137.51,164.86 L141.57,164.32" stroke="#A35414" stroke-width="1.15"/>
+<path d="M141.57,164.32 L145.77,161.77" stroke="#A35414" stroke-width="1.15"/>
+<path d="M145.77,161.77 L149.6,162.15" stroke="#A35414" stroke-width="1.15"/>
+<path d="M149.6,162.15 L153.44,162.84" stroke="#A35414" stroke-width="1.15"/>
+<path d="M153.44,162.84 L157.31,160.48" stroke="#A35414" stroke-width="1.15"/>
+<path d="M157.31,160.48 L161.4,157.95" stroke="#A35414" stroke-width="1.15"/>
+<path d="M161.4,157.95 L165.61,156.54" stroke="#A35414" stroke-width="1.15"/>
+<path d="M165.61,156.54 L169.63,154.45" stroke="#A35414" stroke-width="1.15"/>
+<path d="M169.63,154.45 L173.46,156.68" stroke="#A35414" stroke-width="1.15"/>
+<path d="M173.46,156.68 L177.34,154.05" stroke="#A35414" stroke-width="1.15"/>
+<path d="M177.34,154.05 L181.13,154.86" stroke="#A35414" stroke-width="1.15"/>
+<path d="M181.13,154.86 L185.01,151.35" stroke="#A35414" stroke-width="1.15"/>
+<path d="M185.01,151.35 L188.88,147.53" stroke="#A35414" stroke-width="1.15"/>
+<path d="M188.88,147.53 L193.19,147.8" stroke="#A35414" stroke-width="1.15"/>
+<path d="M193.19,147.8 L197.03,149.3" stroke="#A35414" stroke-width="1.15"/>
+<path d="M197.03,149.3 L200.94,154.28" stroke="#A35414" stroke-width="1.15"/>
+<path d="M200.94,154.28 L204.92,160.74" stroke="#A35414" stroke-width="1.15"/>
+<path d="M204.92,160.74 L208.75,166.26" stroke="#A35414" stroke-width="1.15"/>
+<path d="M208.75,166.26 L213.29,164.23" stroke="#A35414" stroke-width="1.15"/>
+<path d="M213.29,164.23 L217.57,161.31" stroke="#A35414" stroke-width="1.15"/>
+<path d="M217.57,161.31 L221.33,165.97" stroke="#A35414" stroke-width="1.15"/>
+<path d="M221.33,165.97 L225.2,157.25" stroke="#A35414" stroke-width="1.15"/>
+<path d="M225.2,157.25 L229.11,159.02" stroke="#A35414" stroke-width="1.15"/>
+<path d="M229.11,159.02 L233.2,166.88" stroke="#A35414" stroke-width="1.15"/>
+<path d="M233.2,166.88 L237.3,156.17" stroke="#A35414" stroke-width="1.15"/>
+<path d="M237.3,156.17 L241.94,158.19" stroke="#A35414" stroke-width="1.15"/>
+<path d="M241.94,158.19 L246.0,160.86" stroke="#A35414" stroke-width="1.15"/>
+<text x="50" y="200" font-size="8.1" fill="#455C69" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="600">0.00 s</text>
+<text x="148.0" y="200" font-size="8.1" fill="#455C69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">2.66 s</text>
+<text x="246" y="200" font-size="8.1" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="600">5.32 s</text>
+<text x="148" y="214" font-size="8.3" fill="#162E3B" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Elapsed host time</text>
+<text x="265" y="17" font-size="8.8" fill="#162E3B" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="700">MICROBLAZE  /  AXI4-LITE</text>
+<text x="500" y="17" font-size="8.8" fill="#076E73" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="700">5 MHz</text>
+<text x="304" y="39" font-size="8.3" fill="#076E73" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Acceleration X   /   raw counts</text>
+<rect x="304" y="46" width="196" height="54" rx="0" fill="#FFFFFF" stroke="#CDDDE0" stroke-width=".65"/>
+<text x="299" y="103" font-size="7.7" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400">-600</text>
+<text x="299" y="76" font-size="7.7" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400">0</text>
+<path d="M304,73 L500,73" stroke="#A6BFC2" stroke-width="0.7"/>
+<text x="299" y="49" font-size="7.7" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400">600</text>
+<path d="M304.0,55.05 L308.02,60.62" stroke="#076E73" stroke-width="1.15"/>
+<path d="M308.02,60.62 L312.02,74.31" stroke="#076E73" stroke-width="1.15"/>
+<path d="M312.02,74.31 L315.78,71.52" stroke="#076E73" stroke-width="1.15"/>
+<path d="M315.78,71.52 L319.96,75.88" stroke="#076E73" stroke-width="1.15"/>
+<path d="M319.96,75.88 L323.89,70.8" stroke="#076E73" stroke-width="1.15"/>
+<path d="M323.89,70.8 L328.11,79.44" stroke="#076E73" stroke-width="1.15"/>
+<path d="M328.11,79.44 L332.05,72.1" stroke="#076E73" stroke-width="1.15"/>
+<path d="M332.05,72.1 L336.05,73.94" stroke="#076E73" stroke-width="1.15"/>
+<path d="M336.05,73.94 L339.85,68.28" stroke="#076E73" stroke-width="1.15"/>
+<path d="M339.85,68.28 L343.84,68.55" stroke="#076E73" stroke-width="1.15"/>
+<path d="M343.84,68.55 L348.23,72.33" stroke="#076E73" stroke-width="1.15"/>
+<path d="M348.23,72.33 L352.27,71.74" stroke="#076E73" stroke-width="1.15"/>
+<path d="M352.27,71.74 L356.09,69.49" stroke="#076E73" stroke-width="1.15"/>
+<path d="M356.09,69.49 L360.01,76.06" stroke="#076E73" stroke-width="1.15"/>
+<path d="M360.01,76.06 L363.73,60.13" stroke="#076E73" stroke-width="1.15"/>
+<path d="M363.73,60.13 L368.11,67.42" stroke="#076E73" stroke-width="1.15"/>
+<path d="M368.11,67.42 L372.13,69.98" stroke="#076E73" stroke-width="1.15"/>
+<path d="M372.13,69.98 L376.14,69.72" stroke="#076E73" stroke-width="1.15"/>
+<path d="M376.14,69.72 L380.29,74.48" stroke="#076E73" stroke-width="1.15"/>
+<path d="M380.29,74.48 L384.29,66.16" stroke="#076E73" stroke-width="1.15"/>
+<path d="M384.29,66.16 L388.2,66.52" stroke="#076E73" stroke-width="1.15"/>
+<path d="M388.2,66.52 L392.41,65.44" stroke="#076E73" stroke-width="1.15"/>
+<path d="M392.41,65.44 L396.64,70.57" stroke="#076E73" stroke-width="1.15"/>
+<path d="M396.64,70.57 L400.49,74.44" stroke="#076E73" stroke-width="1.15"/>
+<path d="M400.49,74.44 L404.32,72.86" stroke="#076E73" stroke-width="1.15"/>
+<path d="M404.32,72.86 L408.22,74.62" stroke="#076E73" stroke-width="1.15"/>
+<path d="M408.22,74.62 L412.39,75.83" stroke="#076E73" stroke-width="1.15"/>
+<path d="M412.39,75.83 L416.41,76.6" stroke="#076E73" stroke-width="1.15"/>
+<path d="M416.41,76.6 L420.43,76.56" stroke="#076E73" stroke-width="1.15"/>
+<path d="M420.43,76.56 L424.31,79.93" stroke="#076E73" stroke-width="1.15"/>
+<path d="M424.31,79.93 L428.52,77.86" stroke="#076E73" stroke-width="1.15"/>
+<path d="M428.52,77.86 L432.42,73.54" stroke="#076E73" stroke-width="1.15"/>
+<path d="M432.42,73.54 L436.13,77.68" stroke="#076E73" stroke-width="1.15"/>
+<path d="M436.13,77.68 L440.09,76.42" stroke="#076E73" stroke-width="1.15"/>
+<path d="M440.09,76.42 L443.86,75.97" stroke="#076E73" stroke-width="1.15"/>
+<path d="M443.86,75.97 L448.21,77.64" stroke="#076E73" stroke-width="1.15"/>
+<path d="M448.21,77.64 L452.24,77.19" stroke="#076E73" stroke-width="1.15"/>
+<path d="M452.24,77.19 L456.5,77.14" stroke="#076E73" stroke-width="1.15"/>
+<path d="M456.5,77.14 L460.41,77.05" stroke="#076E73" stroke-width="1.15"/>
+<path d="M460.41,77.05 L464.46,77.32" stroke="#076E73" stroke-width="1.15"/>
+<path d="M464.46,77.32 L468.37,77.19" stroke="#076E73" stroke-width="1.15"/>
+<path d="M468.37,77.19 L471.92,77.0" stroke="#076E73" stroke-width="1.15"/>
+<path d="M471.92,77.0 L475.93,77.0" stroke="#076E73" stroke-width="1.15"/>
+<path d="M475.93,77.0 L480.1,77.19" stroke="#076E73" stroke-width="1.15"/>
+<path d="M480.1,77.19 L484.07,77.0" stroke="#076E73" stroke-width="1.15"/>
+<path d="M484.07,77.0 L488.01,77.05" stroke="#076E73" stroke-width="1.15"/>
+<path d="M488.01,77.05 L491.89,77.28" stroke="#076E73" stroke-width="1.15"/>
+<path d="M491.89,77.28 L496.12,77.05" stroke="#076E73" stroke-width="1.15"/>
+<path d="M496.12,77.05 L500.0,77.36" stroke="#076E73" stroke-width="1.15"/>
+<text x="304" y="124" font-size="8.3" fill="#A35414" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Angular rate X   /   raw counts</text>
+<rect x="304" y="131" width="196" height="54" rx="0" fill="#FFFFFF" stroke="#CDDDE0" stroke-width=".65"/>
+<text x="299" y="188" font-size="7.7" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400">-20,000</text>
+<text x="299" y="161" font-size="7.7" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400">0</text>
+<path d="M304,158 L500,158" stroke="#A6BFC2" stroke-width="0.7"/>
+<text x="299" y="134" font-size="7.7" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="400">20,000</text>
+<path d="M304.0,177.11 L308.02,143.15" stroke="#A35414" stroke-width="1.15"/>
+<path d="M308.02,143.15 L312.02,159.08" stroke="#A35414" stroke-width="1.15"/>
+<path d="M312.02,159.08 L315.78,157.11" stroke="#A35414" stroke-width="1.15"/>
+<path d="M315.78,157.11 L319.96,160.47" stroke="#A35414" stroke-width="1.15"/>
+<path d="M319.96,160.47 L323.89,158.77" stroke="#A35414" stroke-width="1.15"/>
+<path d="M323.89,158.77 L328.11,158.39" stroke="#A35414" stroke-width="1.15"/>
+<path d="M328.11,158.39 L332.05,161.72" stroke="#A35414" stroke-width="1.15"/>
+<path d="M332.05,161.72 L336.05,164.8" stroke="#A35414" stroke-width="1.15"/>
+<path d="M336.05,164.8 L339.85,157.99" stroke="#A35414" stroke-width="1.15"/>
+<path d="M339.85,157.99 L343.84,156.93" stroke="#A35414" stroke-width="1.15"/>
+<path d="M343.84,156.93 L348.23,157.75" stroke="#A35414" stroke-width="1.15"/>
+<path d="M348.23,157.75 L352.27,156.78" stroke="#A35414" stroke-width="1.15"/>
+<path d="M352.27,156.78 L356.09,164.09" stroke="#A35414" stroke-width="1.15"/>
+<path d="M356.09,164.09 L360.01,157.77" stroke="#A35414" stroke-width="1.15"/>
+<path d="M360.01,157.77 L363.73,157.75" stroke="#A35414" stroke-width="1.15"/>
+<path d="M363.73,157.75 L368.11,161.33" stroke="#A35414" stroke-width="1.15"/>
+<path d="M368.11,161.33 L372.13,154.73" stroke="#A35414" stroke-width="1.15"/>
+<path d="M372.13,154.73 L376.14,156.06" stroke="#A35414" stroke-width="1.15"/>
+<path d="M376.14,156.06 L380.29,156.78" stroke="#A35414" stroke-width="1.15"/>
+<path d="M380.29,156.78 L384.29,163.8" stroke="#A35414" stroke-width="1.15"/>
+<path d="M384.29,163.8 L388.2,156.69" stroke="#A35414" stroke-width="1.15"/>
+<path d="M388.2,156.69 L392.41,154.73" stroke="#A35414" stroke-width="1.15"/>
+<path d="M392.41,154.73 L396.64,157.18" stroke="#A35414" stroke-width="1.15"/>
+<path d="M396.64,157.18 L400.49,155.97" stroke="#A35414" stroke-width="1.15"/>
+<path d="M400.49,155.97 L404.32,156.45" stroke="#A35414" stroke-width="1.15"/>
+<path d="M404.32,156.45 L408.22,157.73" stroke="#A35414" stroke-width="1.15"/>
+<path d="M408.22,157.73 L412.39,157.29" stroke="#A35414" stroke-width="1.15"/>
+<path d="M412.39,157.29 L416.41,157.43" stroke="#A35414" stroke-width="1.15"/>
+<path d="M416.41,157.43 L420.43,157.77" stroke="#A35414" stroke-width="1.15"/>
+<path d="M420.43,157.77 L424.31,157.02" stroke="#A35414" stroke-width="1.15"/>
+<path d="M424.31,157.02 L428.52,157.87" stroke="#A35414" stroke-width="1.15"/>
+<path d="M428.52,157.87 L432.42,159.9" stroke="#A35414" stroke-width="1.15"/>
+<path d="M432.42,159.9 L436.13,157.95" stroke="#A35414" stroke-width="1.15"/>
+<path d="M436.13,157.95 L440.09,157.46" stroke="#A35414" stroke-width="1.15"/>
+<path d="M440.09,157.46 L443.86,158.68" stroke="#A35414" stroke-width="1.15"/>
+<path d="M443.86,158.68 L448.21,157.99" stroke="#A35414" stroke-width="1.15"/>
+<path d="M448.21,157.99 L452.24,157.94" stroke="#A35414" stroke-width="1.15"/>
+<path d="M452.24,157.94 L456.5,157.95" stroke="#A35414" stroke-width="1.15"/>
+<path d="M456.5,157.95 L460.41,157.97" stroke="#A35414" stroke-width="1.15"/>
+<path d="M460.41,157.97 L464.46,158.01" stroke="#A35414" stroke-width="1.15"/>
+<path d="M464.46,158.01 L468.37,157.97" stroke="#A35414" stroke-width="1.15"/>
+<path d="M468.37,157.97 L471.92,157.97" stroke="#A35414" stroke-width="1.15"/>
+<path d="M471.92,157.97 L475.93,157.96" stroke="#A35414" stroke-width="1.15"/>
+<path d="M475.93,157.96 L480.1,157.98" stroke="#A35414" stroke-width="1.15"/>
+<path d="M480.1,157.98 L484.07,157.99" stroke="#A35414" stroke-width="1.15"/>
+<path d="M484.07,157.99 L488.01,157.97" stroke="#A35414" stroke-width="1.15"/>
+<path d="M488.01,157.97 L491.89,157.99" stroke="#A35414" stroke-width="1.15"/>
+<path d="M491.89,157.99 L496.12,157.91" stroke="#A35414" stroke-width="1.15"/>
+<path d="M496.12,157.91 L500.0,157.98" stroke="#A35414" stroke-width="1.15"/>
+<text x="304" y="200" font-size="8.1" fill="#455C69" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-weight="600">0.00 s</text>
+<text x="402.0" y="200" font-size="8.1" fill="#455C69" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">7.48 s</text>
+<text x="500" y="200" font-size="8.1" fill="#455C69" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-weight="600">14.96 s</text>
+<text x="402" y="214" font-size="8.3" fill="#162E3B" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Elapsed host time</text>
+</svg>
