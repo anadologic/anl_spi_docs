@@ -1,6 +1,10 @@
-# Reproducing the SPI results
+# Reproducing the SPI v1.0.0 results
 
-The board measurements use the images listed below, built on 28 December 2026. The board runs and an independent simulation check took place on 29 December 2026. The build commands require the implementation project. The [CSV](nexys_a7_20261229.csv) can be checked using this public repository alone.
+The board measurements use the images listed below, built on 28 December 2026. The board runs and independent simulation checks took place on 29 December 2026. The build commands require the implementation project. The [CSV](nexys_a7_20261229.csv) can be checked using the documentation alone.
+
+## Start with the release
+
+The commercial archive contains the implementation and the documentation. Compare its SHA-256 with the checksum delivered separately. On a clean extraction, run `python -I -B verify_package.py --strict` with Python 3.9 or later to verify 62 supplied files. The standard check omits the extra-file test so that it still works after simulation. The public documentation ZIP contains the guides, diagrams, photograph and results.
 
 ## Input fingerprints
 
@@ -12,7 +16,7 @@ For each group, sort the tracked file paths relative to the implementation root,
 | `rtl`, `sim`, `tb` | 23 | `1c36fe49a4949b6d7d898ce6407900f7b9f919897be5470aa413fd058edab419` |
 | `build`, `examples`, `rtl`, `sim`, `sw`, `tb` | 45 | `8d94a36abacafa28aeeb07ab4297bac394bd1ce981091737718e8b4a9de52667` |
 
-The last row describes the final input set including updated host tools and board guides. During the session, the XSCT selector was narrowed to the processor, error reporting was improved and options were added for stationary and standalone tests. These host edits left the tested hardware and firmware images unchanged.
+The last row includes the board guides and host tools. The XSCT selector targets the processor explicitly. The scripts support stationary tests and standalone firmware startup. These host changes leave the hardware and firmware images unchanged.
 
 ## Simulation and software
 
@@ -33,7 +37,7 @@ Quick, full and native board simulation returned exit code 0 with zero errors an
 | `coverage.txt` | `8d1f4383de4d2f16be6e460839e80896a01f7402a0785f62f730bbbac91732b2` |
 | `coverage_details.txt` | `a72468258bd2777d58e9e1ff875740ec1a3e8c4eb2bcc8f6f8b1c622569bae6a` |
 
-The existing MicroBlaze VCD also passed a fresh `python sim/check_microblaze.py` comparison, with 50 frames at cold boot and 40 after CPU RESET. The independent check repeated simulation and host-side comparisons. It used the previously routed images for the physical tests. See [verification](verification.md) for detailed coverage and injected faults.
+The same profiles and the driver tests passed in a clean extraction of the customer archive. All seven injected faults stopped at the expected assertions with exit code 1. Both C examples compiled with warnings treated as errors. The package tests also replayed three native captures through the Tcl reader and four AXI captures through the Python validator. They rejected seven deliberately corrupted measurement sets. See [verification](verification.md) for coverage and fault details.
 
 ## Hardware builds
 
@@ -51,7 +55,38 @@ python build/axil.py --simulate
 
 Check [routed timing](timing.md), [utilization](utilization.md), pin locations and the two simulated CPU boots. The native build produces a matched bitstream and VIO probe file. The processor build exports an XSA, compiles the standalone application and inserts the firmware into a separate boot bitstream. Rebuilding can change hashes through timestamps or implementation differences.
 
+## Independent rebuild
+
+On 29 December 2026, a fresh build directory on the same workstation started with only the 45 input files above. Every input matched the copy in the customer archive byte for byte. Vivado regenerated the projects and bitstreams. Vitis regenerated the platform, board support package and firmware. No build products or simulator libraries were copied from the board runs.
+
+| Build at 100 MHz | Setup / hold slack | LUTs / FFs | Smallest sensor path slack |
+| --- | --- | --- | --- |
+| Native, board test | +1.169 / +0.033 ns | 1,784 / 2,833 | +1.169 ns |
+| Native, clean build | +1.169 / +0.033 ns | 1,784 / 2,833 | +1.169 ns |
+| AXI, board test | +0.622 / +0.038 ns | 4,682 / 3,964 | +1.394 ns |
+| AXI, clean build | +0.245 / +0.033 ns | 4,679 / 3,964 | +1.004 ns |
+
+The native configuration payload and LTX file matched the originals. The two MicroBlaze implementations differ in placement and routing. The rebuilt AXI master used 836 LUTs and 525 flip-flops. The slave used 565 LUTs and 403 flip-flops. All 7,884 routable nets completed routing with zero errors. The implementation retained two LUTAR-1 and one TIMING-9 methodology warnings. The CDC report with waivers disabled listed 15 informational entries.
+
+The ELF files differ, but `mb-objcopy -O binary` produced identical 13,736-byte firmware images. All four C and header files imported by Vitis matched the archived inputs. The pin assignments and standards matched across all 45 native and 27 AXI ports. Both image sets passed the offline host checks.
+
+XSim ran the new ELF in the regenerated MicroBlaze system. The checker decoded 50 frames from cold boot and 40 following CPU RESET. It verified signed sensor data at 1 and 5 MHz, three interrupt entries per port per boot and masks of `0x07`. Vivado warned about the Windows IP cache path length and stale module references in the simulation copy. Elaboration and the 3.1 ms simulation completed. Use a short extraction path.
+
+Only the original images were used for the [physical measurements](validation.md). The datasheet, [timing](timing.md) and [resource counts](utilization.md) describe that original build.
+
+| Rebuilt artifact | SHA-256 |
+| --- | --- |
+| Native BIT | `35efd6c89228d738499b1fc7ab5195a72a381dbdfbbba73eea26c09179bd77e1` |
+| Native LTX | `afaf79e0df0e23596feb3eab6c3fbfe86ba4bbaf3512621d2e1d3f0f09a7f35c` |
+| AXI base BIT | `d9064e9e06339c81372a7db8cd4cc7c25628c4ee27e2de82b8da5029e96c7c2b` |
+| MicroBlaze ELF | `854fbfa2d3ed3fc6c187f1818f6716127ec94ec009c186625c6e9bf488bec3c8` |
+| AXI boot BIT | `76e697e6d7810ce349e15431e1d1845a7acbf7dd6b62f0a1a00ffa51a0437d4d` |
+| AXI platform XSA | `309baca3e17f5813c80696b4493d62b316f19b269c988920d8b5e054ee753756` |
+| Both firmware load images | `8add3d95895993546ee842c0440144af13edb4f758f8877ce40748985f962a4e` |
+
 ## Image identification
+
+The table below identifies the original board runs and the published evidence.
 
 | Artifact | SHA-256 |
 | --- | --- |

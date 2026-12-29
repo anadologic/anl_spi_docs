@@ -1,4 +1,4 @@
-# SPI utilization on Nexys A7-100T
+# SPI v1.0.0 utilization on Nexys A7-100T
 
 ## Native interfaces
 
@@ -59,7 +59,7 @@ Reproduce using the [build instructions](reproduction.md#hardware-builds). The r
 | `ram` local program/data memory | 8 | 12 | 32 | 0 |
 | `data` mailbox memory | 4 | 5 | 1 | 0 |
 
-Each SPI instance uses 46 LUTs as distributed RAM. The processor subsystem accounts for all block RAM and DSP use. The tested executable uses 13,356 bytes of text, 328 bytes of initialized data and 3,596 bytes of BSS according to `mb-size`. All three ELF load segments fit in the 128 KiB local memory. The separate mailbox holds 4 KiB.
+Each SPI instance uses 46 LUTs as distributed RAM. The processor subsystem accounts for all block RAM and DSP use. The release executable uses 13,356 bytes of text, 328 bytes of initialized data and 3,596 bytes of BSS according to `mb-size`. All three ELF load segments fit in the 128 KiB local memory. The separate mailbox holds 4 KiB.
 
 The complete design uses 4,388 logic LUTs, 160 LUTRAMs and 134 shift register LUTs. Hierarchical counts depend on placement and packing. See `out/build/axil/utilization.rpt` and `out/build/axil/hierarchy.rpt` for the complete reports.
 

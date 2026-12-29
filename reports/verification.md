@@ -1,6 +1,6 @@
 # SPI verification report
 
-**PASS · 28 December 2026 · QuestaSim 10.7c, 64-bit Windows**
+**v1.0.0 · PASS · 28 December 2026 · QuestaSim 10.7c, 64-bit Windows**
 
 The quick and full RTL regressions both returned exit code 0 with zero errors and zero warnings. An independent clean run containing only the seven RTL files, nine verification files and the simulation macro reproduced the full results and the same merged coverage report. No other IP checkout was required.
 

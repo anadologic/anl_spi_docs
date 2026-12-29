@@ -1,4 +1,4 @@
-# SPI on the Nexys A7-100T
+# SPI v1.0.0 on the Nexys A7-100T
 
 **29 December 2026 · USB-JTAG · Vivado and Vitis 2023.2 · Windows**
 

@@ -1,4 +1,4 @@
-# SPI timing on Nexys A7-100T
+# SPI v1.0.0 timing on Nexys A7-100T
 
 ## Native interfaces
 

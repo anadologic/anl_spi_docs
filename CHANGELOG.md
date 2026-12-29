@@ -1,8 +1,8 @@
 # AnadoLogic SPI release notes
 
-## Engineering preview · 29 December 2026
+## 1.0.0 · 29 December 2026
 
-This first public documentation set covers the independent VHDL-93 SPI master and slave, the AXI4-Lite wrappers, the C99 driver interface and two Nexys A7-100T examples. The [datasheet](docs/anl_spi_datasheet.pdf) summarizes integration and test results.
+This release provides the independent VHDL-93 SPI master and slave, the AXI4-Lite wrappers, the portable C99 driver and two Nexys A7-100T examples. The [datasheet](docs/anl_spi_datasheet.pdf) summarizes integration and test results.
 
 | Evidence | Scope |
 | --- | --- |
@@ -12,6 +12,11 @@ This first public documentation set covers the independent VHDL-93 SPI master an
 | [Board tests](reports/validation.md) | Both designs passed dual-rate motion sweeps with the ADXL362 and PmodGYRO. The [data](reports/nexys_a7_20261229.csv) include a failed motion attempt and its repeat, stationary runs and the standalone firmware boot. |
 | [Reproduction](reports/reproduction.md) | Input fingerprints, image hashes, independent simulation checks and the hardware procedure. |
 
-The tested external connections use the master. Both slave implementations were exercised on the FPGA through an internal connection. Applications that expose slave pins need their own I/O timing analysis and external controller tests.
+### Integration and limitations
 
-This preview has no assigned commercial release number. See the [documentation notice](NOTICE.md).
+- Use a separate top-level output enable for shared MISO. Preload the first response and budget the slave input synchronizers when setting CS setup and SCLK.
+- Both slaves ran internally with their matching master. Physical tests used the external master pins at programmed rates of 1 and 5 MHz. The asynchronous slave tests at 10 MHz were simulations. Pin timing, external slave interoperability, sensor calibration and long-duration operation need separate qualification.
+- The two board examples support motion and stationary checks. The AXI example selects MicroBlaze #0 explicitly and supports startup directly from initialized block RAM.
+- Rebuild the FPGA images and standalone firmware with the documented tools. The package excludes vendor software, binary firmware and generated projects.
+
+Use of the purchased source is governed by the commercial license supplied with the customer package.

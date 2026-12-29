@@ -2,9 +2,9 @@
 
 **Full-duplex SPI master and slave for native VHDL and AXI4-Lite systems**
 
-`anl_spi` · Engineering preview · 29 December 2026
+`anl_spi` · v1.0.0 · 29 December 2026
 
-[**Open the datasheet (PDF)**](docs/anl_spi_datasheet.pdf) · [Native interfaces](docs/native.md) · [AXI registers and interrupts](docs/axil.md) · [Board results](reports/validation.md) · [Release notes](CHANGELOG.md)
+[**Open the datasheet (PDF)**](docs/anl_spi_datasheet.pdf) · [Download v1.0.0 documentation](https://github.com/anadologic/anl_spi_docs/releases/download/v1.0.0/anl_spi_docs_v1.0.0.zip) · [Native interfaces](docs/native.md) · [AXI registers and interrupts](docs/axil.md) · [Board results](reports/validation.md) · [Release notes](CHANGELOG.md)
 
 Use the master to select a device and exchange one word or a continuous burst. Use the slave to respond to another controller. Each engine supports all four SPI modes and both bit orders. The host defines the command bytes, addresses and dummy words, so devices with different protocols can share one controller.
 
@@ -45,8 +45,10 @@ All four windows exceeded both motion thresholds. The [bench photograph, measure
 | [Hardware validation](reports/validation.md) | Sensor IDs, configuration, motion, loopback, fault recovery, interrupt delivery and boot from block RAM. |
 | [Reproduction](reports/reproduction.md) | Test procedure, input fingerprints and image hashes. |
 
-## Implementation
+## Commercial package
 
-The implementation includes VHDL-93 RTL, self-checking tests, a [C99 driver](docs/axil.md#c99-driver), firmware, board examples and build scripts. This repository contains public documentation and measurement records. See the [documentation notice](NOTICE.md).
+The purchasing company may use and modify the IP worldwide, indefinitely, across unlimited projects and sell finished products incorporating it. The commercial license prohibits redistributing the original or modified core as reusable IP and disclaims warranties to the extent permitted by law.
+
+The customer ZIP contains the full license, VHDL-93 RTL, self-checking tests, a [C99 driver](docs/axil.md#c99-driver), firmware, board examples and build scripts. This repository contains public documentation and measurement records. See the [documentation notice](NOTICE.md).
 
 [AnadoLogic](https://www.anadologic.com/) · [Contact the engineering team](mailto:info@anadologic.com)
