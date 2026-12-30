@@ -1,14 +1,22 @@
 # SPI verification report
 
-**v1.0.0 · PASS · 28 December 2026 · QuestaSim 10.7c, 64-bit Windows**
+**v1.0.1 · PASS · 30 December 2026 · QuestaSim 10.7c and Vivado XSim 2023.2, 64-bit Windows**
 
-The quick and full RTL regressions both returned exit code 0 with zero errors and zero warnings. An independent clean run containing only the seven RTL files, nine verification files and the simulation macro reproduced the full results and the same merged coverage report. No other IP checkout was required.
+The v1.0.1 benches ran against the unchanged v1.0.0 RTL. The quick and full Questa regressions both returned exit code 0 with zero errors and zero warnings, and both profiles passed in XSim with the same counts. The merged coverage summary is identical to that of v1.0.0. No other IP checkout was required.
 
 ## Reproduction
 
 From the implementation project root, run `vsim -c -do "do sim/run.do full"`. The macro uses a local library, `vcom -93 +cover=bsceft` for RTL, `vcom -2008` for verification code and 1 ps resolution. The full run ends with `SPI REGRESSION PASS full`. Each bench runs in a separate simulation with a watchdog.
 
 The generated `out/sim/full/` contains `questa.log`, one UCDB and coverage reports per bench, plus merged `spi.ucdb`, `coverage.txt` and `coverage_details.txt`. Replace `full` with `quick` for the reduced matrix or with an individual bench name below. Counts in this report come from the full profile.
+
+## Vivado XSim regression
+
+The XSim script runs the same seven benches as Questa, followed by the native board bench. Every count in this report for the native, FIFO, AXI4-Lite and native board tests was identical in both simulators. XSim supplies no coverage figure here.
+
+The v1.0.0 wrapper benches failed in XSim with messages such as `R response 0 data 00001F00 expected 0 00000000`. The core returned the correct reset value. The expected value, held in a procedure constant across a `wait`, had changed inside the simulator. The other five benches passed. From v1.0.1 the AXI model keeps expected values in integers and recomputes its random sweep from the seed. The Questa stimulus did not change.
+
+Run `vivado -mode batch -source sim/xsim.tcl` from the implementation project root, or add `-tclargs quick` for a short run. Look for `SPI XSIM PASS`. XSim itself can exit with code 0 after a failed assertion, so the script checks the transcript, counts the completed cases and sets the exit code.
 
 ## Native results
 
@@ -33,12 +41,12 @@ The FIFO bench compared against a shifting reference queue for **20,741 cycles**
 
 | Wrapper | SPI bits | TX/RX depth | Address bits | Completed writes | Completed reads | Checked frames | Last completion time |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| Master | 8 | 16/16 | 6 | 938 | 768 | 64 | 0.197585001 ms |
-| Master | 32 | 3/5 | 32 | 2,630 | 2,104 | 256 | 1.460585001 ms |
-| Slave | 8 | 16/16 | 6 | 702 | 820 | 84 | 0.178055001 ms |
-| Slave | 32 | 3/5 | 32 | 1,840 | 2,348 | 265 | 1.451615001 ms |
+| Master | 8 | 16/16 | 6 | 939 | 768 | 64 | 0.197615001 ms |
+| Master | 32 | 3/5 | 32 | 2,631 | 2,104 | 256 | 1.460615001 ms |
+| Slave | 8 | 16/16 | 6 | 703 | 820 | 84 | 0.178085001 ms |
+| Slave | 32 | 3/5 | 32 | 1,841 | 2,348 | 265 | 1.451645001 ms |
 
-The standalone wrapper benches completed **12,150 AXI transactions**, including expected error responses. The master frame count covers the monitored three-word sweep. The slave frame count includes directed pin tests. The end-to-end wrapper link below is counted separately.
+The standalone wrapper benches completed **12,154 AXI transactions**, including expected error responses. Version 1.0.1 adds one write to each of the four cases, which checks that an interrupt acknowledge with byte lane 0 disabled leaves the event pending. The master frame count covers the monitored three-word sweep. The slave frame count includes directed pin tests. The end-to-end wrapper link below is counted separately.
 
 - The AXI driver checks AW-first, W-first and simultaneous arrivals, delays of 0–4 clocks, response stalls of 0–7 clocks, early READY, held VALID, concurrent reads and writes, all 16 WSTRB patterns, illegal offsets and access directions, invalid configuration, full TX rejection and reset during pending transactions.
 - The master bench independently checks pin timing, CS selection, final-word flags and continuous data while changing a divider. It checks disable on the first eligible launch, paused-frame abort, flush with lookahead, a pop coincident with arrival at full RX, flush on the arrival edge, overrun preservation and stable read data during a flush.
@@ -67,9 +75,11 @@ The deterministic 32-bit xorshift seeds are `5A21C084` for the master, `19950217
 
 Run `vsim -c -do "do sim/run.do fault master"` to force MOSI low in simulation. Replace `master` with any individual bench name for its corresponding fault. All seven forced-fault runs produced the intended assertion failure and exit code 1. The master and slave detected serial data mismatches, the native link detected incorrect RX data, the FIFO detected an incorrect ready flag, the standalone wrappers detected pin mismatches and the wrapper link detected incorrect readback. These runs are outside the passing coverage databases.
 
+For v1.0.1, nine isolated copies of the RTL each received one fault: ignored write strobes, a missing word-length limit, a dropped bit-order bit, a missing error response on a full TX FIFO, a disabled overrun event, an interrupt acknowledge that ignores its byte lane, an inverted master sample edge, a disabled partial-word event and an ignored FIFO flush. Questa rejected all nine with exit code 1. The v1.0.0 benches did not detect the acknowledge fault, which is why the check above was added. The XSim script was tried on the inverted sample edge and ignored write strobes and rejected both with exit code 1.
+
 ## Native Nexys A7 example
 
-Run `vsim -c -do "do sim/nexys_a7.do"` for the separate board bench. This run is outside the seven-bench coverage results above. QuestaSim 10.7c passed at 14.223525 ms with **395 ADXL362 frames, 538 PmodGYRO frames, 10 configuration writes, zero errors and zero warnings**. The simulation log is `out/sim/nexys_a7/questa.log`.
+Run `vsim -c -do "do sim/nexys_a7.do"` for the separate board bench. This run is outside the seven-bench coverage results above. It was repeated on 30 December 2026 in QuestaSim 10.7c and XSim 2023.2 with the same counts. QuestaSim passed at 14.223525 ms with **395 ADXL362 frames, 538 PmodGYRO frames, 10 configuration writes, zero errors and zero warnings**. The simulation log is `out/sim/nexys_a7/questa.log`.
 
 The bench instantiates the board top with a VIO stand-in, a 100 MHz clock and shortened startup and poll waits of 120 and 6,000 clocks. SPI rates, CS timing and the native engines are unchanged. Independent pin models delay MISO by 35 ns and 50 ns respectively. Checks cover mode 0 and mode 3, 1 and 5 MHz clocks, 200 ns CS setup and hold, continuous bursts, parked clocks, register commands, byte order, progress of the four-mode internal link, display pages and restart during a transaction.
 

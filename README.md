@@ -2,11 +2,11 @@
 
 **Full-duplex SPI master and slave for native VHDL and AXI4-Lite systems**
 
-`anl_spi` · v1.0.0 · 29 December 2026
+`anl_spi` · v1.0.1 · 30 December 2026
 
-[**Open the datasheet (PDF)**](docs/anl_spi_datasheet.pdf) · [Download v1.0.0 documentation](https://github.com/anadologic/anl_spi_docs/releases/download/v1.0.0/anl_spi_docs_v1.0.0.zip) · [Native interfaces](docs/native.md) · [AXI registers and interrupts](docs/axil.md) · [Board results](reports/validation.md) · [Release notes](CHANGELOG.md)
+[**Open the datasheet (PDF)**](docs/anl_spi_datasheet.pdf) · [Download v1.0.1 documentation](https://github.com/anadologic/anl_spi_docs/releases/download/v1.0.1/anl_spi_docs_v1.0.1.zip) · [Native interfaces](docs/native.md) · [AXI registers and interrupts](docs/axil.md) · [Board results](reports/validation.md) · [License](LICENSE) · [Release notes](CHANGELOG.md)
 
-Use the master to select a device and exchange one word or a continuous burst. Use the slave to respond to another controller. Each engine supports all four SPI modes and both bit orders. The host defines the command bytes, addresses and dummy words, so devices with different protocols can share one controller.
+Use the master to select a device and exchange one word or a continuous burst. Use the slave to respond to another controller. Each engine supports all four SPI modes and both bit orders. The host defines the command bytes, addresses and dummy words, so devices with different protocols can share one controller. The package includes synthesizable VHDL-93 source, Vivado IP Catalog packages for both AXI4-Lite peripherals and self-checking tests for Vivado XSim and QuestaSim.
 
 ![Native logic or a processor with AXI4-Lite FIFOs drives an independent SPI master or slave.](docs/images/architecture.svg)
 
@@ -39,16 +39,16 @@ All four windows exceeded both motion thresholds. The [bench photograph, measure
 
 | Report | Highlights |
 | --- | --- |
-| [Verification](reports/verification.md) | 98.39% merged Questa RTL coverage by file. XSim checked 90 frames with the MicroBlaze firmware and CPU restart. |
+| [Verification](reports/verification.md) | The regression passes in QuestaSim and Vivado XSim, with 98.39% merged RTL coverage by file in QuestaSim. XSim also checked 90 frames with the MicroBlaze firmware and CPU restart. |
 | [Utilization](reports/utilization.md) | In the routed systems, the native master and slave used 222 and 125 LUTs. The AXI peripherals with FIFOs used 839 and 566 LUTs. |
 | [Post-route timing](reports/timing.md) | Both designs met 100 MHz. Review pad budgets and remaining warnings. |
 | [Hardware validation](reports/validation.md) | Sensor IDs, configuration, motion, loopback, fault recovery, interrupt delivery and boot from block RAM. |
-| [Reproduction](reports/reproduction.md) | Test procedure, input fingerprints and image hashes. |
+| [Reproduction](reports/reproduction.md) | Test procedure, input fingerprints, image hashes and the IP Catalog checks across nine AMD families. |
 
 ## Commercial package
 
-The purchasing company may use and modify the IP worldwide, indefinitely, across unlimited projects and sell finished products incorporating it. The commercial license prohibits redistributing the original or modified core as reusable IP and disclaims warranties to the extent permitted by law.
+Individuals and organizations can purchase the IP. The purchaser may use and modify it indefinitely, with no limit on projects, products, units, sites or locations, and may sell finished products that contain it. The IP itself may not be redistributed, resold or shared with any other party. Read the complete [commercial license](LICENSE) before purchase. It disclaims warranties and limits liability to the extent permitted by law.
 
-The customer ZIP contains the full license, VHDL-93 RTL, self-checking tests, a [C99 driver](docs/axil.md#c99-driver), firmware, board examples and build scripts. This repository contains public documentation and measurement records. See the [documentation notice](NOTICE.md).
+The customer ZIP contains the same license, VHDL-93 RTL, the IP Catalog packages, self-checking tests, a [C99 driver](docs/axil.md#c99-driver), firmware, board examples and build scripts. This repository contains public documentation and measurement records. See the [documentation notice](NOTICE.md).
 
 [AnadoLogic](https://www.anadologic.com/) · [Contact the engineering team](mailto:info@anadologic.com)

@@ -16,6 +16,10 @@ Both use rising-edge `s_axi_aclk` and synchronous active-low `s_axi_aresetn`. Ho
 | `C_NUM_CS` | 1 | Master only, positive number of selects |
 | `C_SYNC_STAGES` | 2 | Slave only, minimum 2 |
 
+## Vivado IP Catalog
+
+The customer package includes both peripherals in its `ip/` folder as `anadologic.com:ip:anl_spi_master_axil:1.0` and `anadologic.com:ip:anl_spi_slave_axil:1.0`. Add that folder as an IP repository in Vivado. The configuration dialogs set the generics above, except the address and data widths, which are fixed at 12 and 32 bits. The master dialog accepts up to 64 chip selects. `C_CLK_FREQ` does not follow the connected clock, so enter the actual `s_axi_aclk` rate. Accesses in the 4 KiB page beyond the register map return `SLVERR`.
+
 ## Register map
 
 Offsets are bytes. Values below assume default generics. Reserved read bits return zero. Reserved write bits are ignored. The SPI slave rejects accesses to master-only registers.

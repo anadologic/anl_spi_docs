@@ -1,5 +1,14 @@
 # AnadoLogic SPI release notes
 
+## 1.0.1 · 30 December 2026
+
+The RTL, C driver, firmware, board designs and register map are identical to 1.0.0. Existing designs need no change.
+
+- **Simulation in Vivado.** The self-checking benches now also pass in Vivado XSim 2023.2. The 1.0.0 AXI4-Lite wrapper benches reported false register read failures there because XSim corrupted an expected value that the bench held across a `wait`. The SPI registers were correct. A new script runs the quick or full regression in XSim. See the [verification report](reports/verification.md#vivado-xsim-regression).
+- **Test coverage.** Both wrapper benches now also check that an interrupt acknowledge with byte lane 0 disabled leaves the event pending. The RTL already behaved this way.
+- **Vivado IP Catalog.** The AXI4-Lite master and slave are supplied as packaged IPs with configuration dialogs, clock, reset and level-interrupt interfaces. See the [package checks](reports/reproduction.md#ip-catalog-packages).
+- **License.** Individuals can now purchase the IP as well as organizations. The text states that projects, products, units, sites and locations are unlimited and that redistribution, resale and sharing are prohibited. It adds a limitation of liability and governing law. The [license](LICENSE) is published with the public documentation so it can be read before purchase.
+
 ## 1.0.0 · 29 December 2026
 
 This release provides the independent VHDL-93 SPI master and slave, the AXI4-Lite wrappers, the portable C99 driver and two Nexys A7-100T examples. The [datasheet](docs/anl_spi_datasheet.pdf) summarizes integration and test results.

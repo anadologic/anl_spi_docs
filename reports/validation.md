@@ -1,8 +1,10 @@
-# SPI v1.0.0 on the Nexys A7-100T
+# SPI on the Nexys A7-100T
 
 **29 December 2026 · USB-JTAG · Vivado and Vitis 2023.2 · Windows**
 
 Both the native and MicroBlaze AXI4-Lite designs read the onboard ADXL362 and a PmodGYRO on JD at programmed SCLK rates of 1 and 5 MHz. **All four final motion windows passed.** Each contained 50 snapshots with the expected IDs, configuration, fresh samples and advancing on-chip loopback counts. The first MicroBlaze attempt fell short of the motion thresholds at 5 MHz and is [recorded separately](#first-attempt-and-repeat).
+
+These results were recorded for v1.0.0. Version 1.0.1 changes no RTL, driver, firmware or board design file, so they apply to it as well. The board tests were not repeated for v1.0.1.
 
 [All 700 snapshots (CSV)](nexys_a7_20261229.csv) · [Image hashes and reproduction](reproduction.md) · [Timing](timing.md) · [Utilization](utilization.md) · [Simulation](verification.md)
 

@@ -1,10 +1,12 @@
-# Reproducing the SPI v1.0.0 results
+# Reproducing the SPI results
 
-The board measurements use the images listed below, built on 28 December 2026. The board runs and independent simulation checks took place on 29 December 2026. The build commands require the implementation project. The [CSV](nexys_a7_20261229.csv) can be checked using the documentation alone.
+Version 1.0.1 leaves every RTL, driver, firmware, constraint and board design file of v1.0.0 unchanged. It adds the [checks below](#v101-package-checks). The FPGA images were not rebuilt for v1.0.1.
+
+The board measurements use the v1.0.0 images listed below, built on 28 December 2026. The board runs and independent simulation checks took place on 29 December 2026. The build commands require the implementation project. The [CSV](nexys_a7_20261229.csv) can be checked using the documentation alone.
 
 ## Start with the release
 
-The commercial archive contains the implementation and the documentation. Compare its SHA-256 with the checksum delivered separately. On a clean extraction, run `python -I -B verify_package.py --strict` with Python 3.9 or later to verify 62 supplied files. The standard check omits the extra-file test so that it still works after simulation. The public documentation ZIP contains the guides, diagrams, photograph and results.
+The commercial archive contains the implementation and the documentation. Compare its SHA-256 with the checksum delivered separately. On a clean extraction, run `python -I -B verify_package.py --strict` with Python 3.9 or later to verify 78 supplied files. The standard check omits the extra-file test so that it still works after simulation. The public documentation ZIP contains the guides, diagrams, photograph and results.
 
 ## Input fingerprints
 
@@ -13,31 +15,65 @@ For each group, sort the tracked file paths relative to the implementation root,
 | Input group | Files | SHA-256 |
 | --- | ---: | --- |
 | `rtl` | 7 | `40f0c04f2dcda5f5d48eb5d2da3be5c2312e5714627c39b6e95bd8a3fb771cb3` |
-| `rtl`, `sim`, `tb` | 23 | `1c36fe49a4949b6d7d898ce6407900f7b9f919897be5470aa413fd058edab419` |
-| `build`, `examples`, `rtl`, `sim`, `sw`, `tb` | 45 | `8d94a36abacafa28aeeb07ab4297bac394bd1ce981091737718e8b4a9de52667` |
+| `rtl`, `sim`, `tb` | 24 | `2f785d6c1126d0cab5555cc4161b051ca7ee4855663fc359bf4d25e27096ff82` |
+| `build`, `examples`, `rtl`, `sim`, `sw`, `tb` | 47 | `74864cacd1969ec6787617f5af87fcbec63e3cc40aa1a92a50300745a1fd622d` |
+| `ip` | 14 | `57fdb04aa23f58aaf0ab93ded12b54d77b15b57e5e7c960b8d0fbfbcd606ae69` |
 
-The last row includes the board guides and host tools. The XSCT selector targets the processor explicitly. The scripts support stationary tests and standalone firmware startup. These host changes leave the hardware and firmware images unchanged.
+The `rtl` digest is the same as in v1.0.0. The 47 inputs include the board guides and host tools. The XSCT selector targets the processor explicitly. The scripts support stationary tests and standalone firmware startup. These host changes leave the hardware and firmware images unchanged.
+
+## v1.0.1 package checks
+
+Run on 30 December 2026 with QuestaSim 10.7c, Vivado 2023.2, GCC 9.3.0 and Python 3.13.5 on the development PC, from a fresh extraction of the customer ZIP.
+
+| Check | Result |
+| --- | --- |
+| File integrity | All 78 listed files matched the manifest. |
+| Quick, full and native board Questa profiles | Passed with zero errors and warnings. Merged code coverage by file was 98.39%, with the same summary report as v1.0.0. |
+| Full Vivado XSim regression and native board bench | Passed with the same test counts as Questa. |
+| Fault detection | All seven forced signals stopped at the expected assertions. The benches also rejected nine RTL copies, each with one injected fault. See the [verification report](verification.md#seeds-and-negative-checks). |
+| C driver | The register tests and both documented examples compiled with warnings treated as errors, and the tests passed. |
+
+### IP Catalog packages
+
+Each IP carries byte copies of the VHDL in `rtl/`. The packager stops if they differ. Both catalog entries were instantiated and synthesized out of context for one part in each listed family, with 8-bit words, 16-word FIFOs, one chip select and a 12-bit address.
+
+| Family | Part | Master LUTs / FFs | Master slack | Slave LUTs / FFs | Slave slack |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Artix-7 | `xc7a100tcsg324-1` | 709 / 421 | +4.140 ns | 404 / 289 | +4.413 ns |
+| Spartan-7 | `xc7s50csga324-1` | 709 / 421 | +3.776 ns | 404 / 289 | +4.217 ns |
+| Kintex-7 | `xc7k70tfbv676-1` | 709 / 421 | +5.907 ns | 404 / 289 | +6.039 ns |
+| Virtex-7 | `xc7vx485tffg1157-1` | 709 / 421 | +6.026 ns | 404 / 289 | +6.151 ns |
+| Zynq-7000 | `xc7z020clg484-1` | 709 / 421 | +3.625 ns | 404 / 289 | +4.068 ns |
+| Kintex UltraScale | `xcku025-ffva1156-1-c` | 701 / 421 | +6.983 ns | 392 / 288 | +6.974 ns |
+| Kintex UltraScale+ | `xcku3p-ffvb676-2-e` | 701 / 421 | +8.157 ns | 392 / 288 | +8.232 ns |
+| Artix UltraScale+ | `xcau20p-ffvb676-1-e` | 701 / 421 | +7.922 ns | 392 / 288 | +7.996 ns |
+| Zynq UltraScale+ | `xczu3eg-sbva484-1-e` | 701 / 421 | +7.922 ns | 392 / 288 | +7.996 ns |
+
+Slack is the post-synthesis setup estimate at 100 MHz for the peripheral alone. These are not routed results and make no claim about hardware behavior. Only the Artix-7 design ran on a board, using the same VHDL as module references.
+
+The MicroBlaze example was also assembled with both catalog IPs in place of the module references. The block design validated, and the unchanged v1.0.0 firmware ran on it in Vivado XSim. The trace checker verified 90 frames across two boots, matching v1.0.0. This is a behavioral simulation. The supplied board example still uses module references.
 
 ## Simulation and software
 
-A separate directory on the same Windows machine contained copies of all 45 files, checked against the original inputs. It started with no generated projects or simulator libraries. In that directory, run the following with QuestaSim 10.7c and GCC 9.3.0 on PATH.
+From a clean extraction, run the following with QuestaSim 10.7c, Vivado 2023.2 and GCC 9.3.0 on PATH.
 
 ```powershell
 vsim -c -do "do sim/run.do quick"
 vsim -c -do "do sim/run.do full"
 vsim -c -do "do sim/nexys_a7.do"
+vivado -mode batch -source sim/xsim.tcl
 gcc -std=c99 -Wall -Wextra -Werror -pedantic -Isw/include sw/src/anl_spi.c sw/test/test_driver.c -o test_driver.exe
 .\test_driver.exe
 ```
 
-Quick, full and native board simulation returned exit code 0 with zero errors and warnings. The native bench counted 395 ADXL362 frames, 538 gyro frames and ten configuration writes. The C register tests passed. Both merged coverage reports matched the original files byte for byte.
+Quick, full and native board simulation in Questa returned exit code 0 with zero errors and warnings. The native bench counted 395 ADXL362 frames, 538 gyro frames and ten configuration writes. The XSim script ended with `SPI XSIM PASS profile=full`. The C register tests passed. The merged coverage summary matched v1.0.0 byte for byte. The detailed report differs only through the one bus write added to each AXI4-Lite wrapper case.
 
 | Full-profile report | SHA-256 |
 | --- | --- |
 | `coverage.txt` | `8d1f4383de4d2f16be6e460839e80896a01f7402a0785f62f730bbbac91732b2` |
-| `coverage_details.txt` | `a72468258bd2777d58e9e1ff875740ec1a3e8c4eb2bcc8f6f8b1c622569bae6a` |
+| `coverage_details.txt` | `7afa1fa9b62ee0ee88171ccceff6dca7c34cd2dc30ff45de9f589c7decc726e9` |
 
-The same profiles and the driver tests passed in a clean extraction of the customer archive. All seven injected faults stopped at the expected assertions with exit code 1. Both C examples compiled with warnings treated as errors. The package tests also replayed three native captures through the Tcl reader and four AXI captures through the Python validator. They rejected seven deliberately corrupted measurement sets. See [verification](verification.md) for coverage and fault details.
+The package tests replayed three native captures through the Tcl reader and four AXI captures through the Python validator. They rejected seven deliberately corrupted measurement sets.
 
 ## Hardware builds
 
@@ -57,7 +93,7 @@ Check [routed timing](timing.md), [utilization](utilization.md), pin locations a
 
 ## Independent rebuild
 
-On 29 December 2026, a fresh build directory on the same workstation started with only the 45 input files above. Every input matched the copy in the customer archive byte for byte. Vivado regenerated the projects and bitstreams. Vitis regenerated the platform, board support package and firmware. No build products or simulator libraries were copied from the board runs.
+On 29 December 2026, a fresh build directory on the same workstation started with only the 45 input files of v1.0.0. Every input matched the copy in the v1.0.0 customer archive byte for byte. Vivado regenerated the projects and bitstreams. Vitis regenerated the platform, board support package and firmware. No build products or simulator libraries were copied from the board runs.
 
 | Build at 100 MHz | Setup / hold slack | LUTs / FFs | Smallest sensor path slack |
 | --- | --- | --- | --- |

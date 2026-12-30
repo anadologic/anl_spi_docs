@@ -1,4 +1,5 @@
 .gitattributes text eol=lf
+LICENSE text eol=lf
 *.pdf binary
 *.jpeg binary
 *.svg text eol=lf
